@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerForge – Hero section</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFAF6; --ink:#1B140E; --muted:#5b5047;
+  --sand:#F2E6C4; --gold:#c9b27a; --olive:#8B7340; --olive-dark:#6d5a30; --btn:#45340f;
+  --serif:'Hedvig Letters Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+.hero{max-width:1240px;margin:0 auto;padding:36px 24px 40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;min-height:660px}
+
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid #dccb98;background:#fff;font-size:12.5px;font-weight:600;color:var(--olive-dark)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3a9a62;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(58,154,98,.55)}70%,100%{box-shadow:0 0 0 9px rgba(58,154,98,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1.08;letter-spacing:-.015em;margin:0 0 20px}
+h1 em{font-style:normal;color:var(--olive)}
+.lead{color:var(--muted);font-size:18px;max-width:52ch}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);padding:15px 26px;border-radius:10px;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),background .3s}
+.b1{background:var(--btn);color:#fff;box-shadow:0 14px 26px -14px rgba(69,52,15,.7)}.b1:hover{transform:translateY(-2px)}
+.b2{color:var(--ink);border:1.5px solid #cdb887}.b2:hover{background:var(--sand)}
+.b1 svg,.b2 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- orbit ---------- */
+.orbw{display:grid;place-items:center;padding:44px 0}
+.orb{position:relative;width:520px;height:520px;flex:none}
+.orb::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,178,122,.35),transparent 72%)}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px dashed #cdb887;transform:translate(-50%,-50%)}
+.r1{width:290px;height:290px}.r2{width:490px;height:490px}
+.spin{position:absolute;inset:0;animation:spin 46s linear infinite}
+.spin.s2{animation-duration:72s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a))}
+.nd{position:absolute;left:var(--R);top:0;transform:translate(-50%,-50%) rotate(calc(var(--a) * -1))}
+.nin{display:flex;flex-direction:column;align-items:center;gap:8px;animation:unspin 46s linear infinite}
+.s2 .nin{animation-duration:72s;animation-direction:reverse}
+@keyframes unspin{to{transform:rotate(-360deg)}}
+.tile{width:66px;height:66px;border-radius:20px;background:#fffdf8;border:1px solid #e0d2a8;display:grid;place-items:center;box-shadow:0 20px 30px -16px rgba(27,20,14,.5)}
+.tile svg{width:30px;height:30px;fill:none;stroke:var(--olive-dark);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nd small{font-size:11.5px;font-weight:600;color:var(--ink);background:rgba(255,250,246,.92);padding:2px 9px;border-radius:99px;white-space:nowrap}
+.core{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#F2E6C4;background:radial-gradient(circle at 30% 25%,#5a4724,#1B140E 70%);box-shadow:0 30px 50px -20px rgba(27,20,14,.7),0 0 0 8px rgba(201,178,122,.18)}
+.core b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1}
+.core span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.pulse{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid var(--gold);animation:pulse 4.5s ease-out infinite}
+.pulse.p2{animation-delay:-2.2s}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+
+/* ---------- stats: same light style as before, now on the line below ---------- */
+.stats{max-width:1020px;margin:24px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-radius:999px;padding:22px 20px;background:linear-gradient(135deg,#1B140E 0%,#2f2415 60%,#4a3a1c 100%);box-shadow:0 36px 56px -34px rgba(27,20,14,.7)}
+.stats .c{display:flex;align-items:center;justify-content:center;gap:14px;border-left:1px solid rgba(201,178,122,.28);padding:2px 10px}
+.stats .c:first-child{border-left:0}
+.stats .c svg{width:30px;height:30px;color:var(--gold);flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stats .num{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;color:#F2E6C4}
+.stats .lab{color:#d9ccb2;font-size:12.5px;line-height:1.3}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr;border-radius:32px;row-gap:16px}.stats .c:nth-child(3){border-left:0}}
+@media (max-width:480px){.stats .c{flex-direction:column;text-align:center;gap:6px}.stats .num{font-size:28px}}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:1fr;min-height:0}
+}
+@media (max-width:640px){.hero{padding:24px 18px 64px}.orbw{padding:0;height:400px}.orb{transform:scale(.66)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rise{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="home">
+  <div class="grid">
+    <div>
+
+      <h1 class="rise" style="--d:.1">Smarter <em>Apps.</em><br>Faster <em>Automation.</em><br><em>Zero</em> Wasted Time on Manual Work.</h1>
+      <p class="lead rise" style="--d:.2">We design and deliver AI-powered Power Platform solutions using Power Apps, Power Automate, Power BI, Copilot Studio and SharePoint, built entirely on Microsoft's ecosystem for organizations of every size.</p>
+      <div class="btns rise" style="--d:.3">
+        <a class="b1" href="#contact">Book a Free Strategy Call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="b2" href="#ourService">Find Your Solution <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="orbw rise" style="--d:.2">
+      <div style="width:100%;display:grid;place-items:center">
+        <div class="orb" id="orb" aria-label="Power Platform tools"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats rise" style="--d:.45">
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg><div><div class="num"><span class="cu" data-to="50" data-suf="+">50+</span></div><div class="lab">Solutions Delivered</div></div></div>
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div class="num"><span class="cu" data-to="80" data-suf="%">80%</span></div><div class="lab">Avg. Time Saved</div></div></div>
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6a2.6 2.6 0 1 1 0 5.2M17.5 20H21a4.5 4.5 0 0 0-3.4-4.3"/></svg><div><div class="num"><span class="cu" data-to="4" data-suf="">4</span></div><div class="lab">Client Types Served</div></div></div>
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><div><div class="num"><span class="cu" data-to="100" data-suf="%">100%</span></div><div class="lab">Microsoft Ecosystem</div></div></div>
+  </div>
+</section>
+
+<script>
+(function(R){
+  // neutral line icons, drawn for this page (not Microsoft logos)
+  var IC={
+   copilot:'<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+   apps:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+   flow:'<circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M8 12h3.5c2 0 2-6 4.5-6M11.5 12c2 0 2 6 4.5 6"/>',
+   bi:'<path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5" rx=".6"/><rect x="13" y="8" width="3" height="9" rx=".6"/><rect x="18" y="5" width="2" height="12" rx=".6"/>',
+   sp:'<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 13h8"/>',
+   pages:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01M7 13h10M7 16.5h6"/>',
+   teams:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6a2.6 2.6 0 1 1 0 5.2M17.5 20H21a4.5 4.5 0 0 0-3.4-4.3"/>',
+   outlook:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/>',
+   forms:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 9l1.3 1.3L12 8M14 9.5h2M8.5 14.5l1.3 1.3L12 13.5M14 15h2"/>',
+   planner:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M5.5 8h1.5M11.5 8h1.5M17.5 8h1M5.5 12h1.5M11.5 12h1.5"/>'
+  };
+  // [angle, icon, label]; three rings: Power Platform (inner), data/sites (middle), Microsoft 365 apps (outer)
+  var RINGS=[
+   {cls:'s1',R:145,n:[[-90,'copilot','Copilot Studio'],[30,'apps','Power Apps'],[150,'flow','Power Automate']]},
+   {cls:'s2',R:245,n:[[-30,'bi','Power BI'],[90,'pages','Power Pages'],[210,'sp','SharePoint']]}
+  ];
+  var h='<div class="ring r1"></div><div class="ring r2"></div><i class="pulse"></i><i class="pulse p2"></i>';
+  RINGS.forEach(function(r){
+    h+='<div class="spin '+r.cls+'">'+r.n.map(function(n){
+      return '<div class="arm" style="--a:'+n[0]+'deg"><div class="nd" style="--a:'+n[0]+'deg;--R:'+r.R+'px"><div class="nin"><div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n[1]]+'</svg></div><small>'+n[2]+'</small></div></div></div>';
+    }).join('')+'</div>';
+  });
+  h+='<div class="core"><b>Power<br>Platform</b><span>Microsoft 365</span></div>';
+  R.getElementById('orb').innerHTML=h;
+
+  // stats count up once when they scroll into view
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);if(reduce)return;
+    var el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();
+    (function s(t){var p=Math.min(1,(t-t0)/1600),k=1-Math.pow(1-p,3);el.textContent=Math.round(to*k)+suf;if(p<1)requestAnimationFrame(s)})(t0);
+  })},{threshold:.6});
+  R.querySelectorAll('.cu').forEach(function(el){io.observe(el)});
+})(document);
+</script>
+</body>
+</html>

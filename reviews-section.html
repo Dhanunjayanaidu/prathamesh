@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerForge – Client feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFAF6;--ink:#1B140E;--muted:#5b5047;--sand:#F2E6C4;--sand2:#EADBB0;--gold:#c9b27a;--olive:#8B7340;--olive-dark:#6d5a30;--btn:#45340f;--serif:'Hedvig Letters Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.st{width:15px;height:15px;fill:#e0a526;stroke:none;flex:none}
+.stars{display:inline-flex;gap:2px}
+svg.st.off{fill:#dccb98}
+
+.sec{padding:56px 40px;background:var(--bg)}
+.in-w{max-width:1240px;margin:0 auto}
+.gr{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--olive)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.01em;margin:16px 0}
+h2 em{font-style:normal;color:var(--olive)}
+.lead{color:var(--muted);font-size:17px;max-width:40ch}
+
+.pl{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:99px;background:var(--sand);color:var(--olive-dark);white-space:nowrap}
+.pl i{width:7px;height:7px;border-radius:50%;background:var(--olive)}
+.who{display:flex;align-items:center;gap:11px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--sans);color:#F2E6C4;background:linear-gradient(135deg,#8B7340,#1B140E);flex:none}
+.who b{display:block;font-size:14px;line-height:1.25}.who small{font-size:12px;color:var(--muted)}
+.job{font:600 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;line-height:1.5;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid rgba(139,115,64,.35)}
+.job small{display:block;font:500 11px var(--sans);letter-spacing:.16em;color:var(--olive);margin-bottom:3px}
+.meta{font-size:12px;color:var(--muted)}
+
+.deck{position:relative;height:380px;margin:40px 60px 0 0}
+.cd{position:absolute;inset:0;border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s var(--ease),opacity .7s,background .7s}
+.cd p{font:400 21px/1.45 var(--serif);margin-top:8px}
+.cd .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cd p.lg{font-size:18px;line-height:1.5}
+.cd .ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cd[data-p="0"]{background:linear-gradient(135deg,#1B140E,#2f2415 60%,#4a3a1c);color:#fff6e8;z-index:3;box-shadow:0 44px 60px -38px rgba(27,20,14,.7)}
+.cd[data-p="0"] .who small,.cd[data-p="0"] .meta{color:#cdbf9f}
+.cd[data-p="0"] .pl{background:rgba(201,178,122,.2);color:#F2E6C4}.cd[data-p="0"] .pl i{background:var(--gold)}
+.cd[data-p="0"] .job{color:#F2E6C4;border-bottom-color:rgba(201,178,122,.35)}
+.cd[data-p="0"] .job small{color:var(--gold)}
+.cd[data-p="1"]{background:var(--sand2);z-index:2;transform:translate(30px,-20px);border:1px solid #d8c48a}
+.cd[data-p="2"]{background:var(--sand);z-index:1;transform:translate(60px,-40px);border:1px solid #d8c48a}
+.cd[data-p="3"]{background:var(--sand);z-index:0;transform:translate(70px,-50px);opacity:0}
+.cd[data-p="1"]>*,.cd[data-p="2"]>*,.cd[data-p="3"]>*{opacity:0}
+.cd[data-p="1"],.cd[data-p="2"],.cd[data-p="3"]{pointer-events:none}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:40px}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1.5px solid #cdb887;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:all .3s}
+.ctl button:hover{background:var(--btn);color:#fff;border-color:var(--btn)}
+.ctl button:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.ctl span{font-size:13px;color:var(--muted)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*.1s)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:1000px){.sec{padding:60px 22px}.gr{grid-template-columns:1fr;gap:36px}.deck{height:470px;margin-right:44px}.cd{padding:26px}.cd p{font-size:18px}}
+@media (max-width:520px){.deck{height:520px;margin-right:30px}.cd[data-p="1"]{transform:translate(18px,-14px)}.cd[data-p="2"]{transform:translate(36px,-28px)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cd{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="sec" id="reviewsSec" aria-label="Client feedback">
+  <div class="in-w"><div class="gr">
+    <div>
+      <span class="eyebrow rv">Client Feedback</span>
+      <h2 class="rv" style="--i:1">Rated Five Stars <em>By the Clients Who Hired Us.</em></h2>
+      <p class="lead rv" style="--i:2">Verified feedback from real projects, shown exactly as clients wrote it.</p>
+      <div class="ctl rv" style="--i:3">
+        <button id="rp" aria-label="Previous review"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button id="rn" aria-label="Next review"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <span id="rc" aria-live="polite">1 / 6</span>
+      </div>
+    </div>
+    <div class="deck rv" id="rdeck" style="--i:2"></div>
+  </div></div>
+</section>
+
+<script>
+(function(R){
+  /* Real client feedback, shown exactly as written (outer quote marks removed, spacing trimmed only). */
+  var RV=[
+   {j:"Help Set-up SharePoint for Small Start-up",s:5,t:"Very knowledgeable, and extremely helpful. He answered all my questions. Will reach out to him again in the future."},
+   {j:"PowerApps Application for Internal order",s:5,t:"He is a good in power apps and sharepint list he make the app the way i wanted. For me I will work with him again."},
+   {j:"Creating IT helpdesk with sharepoint",s:5,t:"It was a great experience to work. He understood our requirements precisely, came up with a plan. He suggested his ideas as well to make the application better. It was very easy to communicate with him. Finally very happy with the final outcome ! I would definitely recommend for any Sharepoint related work."},
+   {j:"SharePoint online expert to build HR module",s:5,t:"very knowledgeable person"},
+   {j:"Power Apps Developer",s:4,t:"knowledge of the Power Platform and SharePoint, Power Apps etc. is really great and helped us a lot in our projects. He's quick to make fixes and works well with other team members. Thanks!"},
+   {j:"Microsoft Power Apps specialist, particularly in Flows, to resolve issues promptly",s:5,t:"Highly Recommend. Very Knowledgeable. Responds quickly."},
+   {j:"SharePoint InfoPath Forms conversion to Microsoft Power Automate - Developer &amp; Trainer",s:5,t:"Excellent performance."},
+   {j:"Sharepoint Dropbox Integration",s:5,t:"Very good at his work. Very knowledgeable on SharePoint integration. Will use again and will recommend to others, too."},
+   {j:"sharepoint work",s:5,t:"Excellent work Thank you"},
+   {j:"sharepoint dev installer",s:5,t:"Great work as usual. thank you"}
+  ];
+  var STAR='<svg class="st" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
+  var STAR0=STAR.replace('class="st"','class="st off"');
+  function starsOf(n){var s='';for(var i=0;i<5;i++)s+=i<n?STAR:STAR0;return '<span class="stars" aria-label="'+n+' out of 5 stars">'+s+'</span>'}
+  var d=R.getElementById('rdeck'),c=R.getElementById('rc'),top=0,tm,paused=false;
+  d.innerHTML=RV.map(function(r){return '<article class="cd"><div><div class="top">'+starsOf(r.s)+'<span class="meta">'+r.s+'.0 rating</span></div><div class="job"><small>Project</small>'+r.j+'</div><p class="'+(r.t.length>180?'lg':'')+'">“'+r.t+'”</p></div><div class="ft"><span class="meta">Client feedback</span></div></article>'}).join('');  var cs=[].slice.call(d.children);
+  function draw(){cs.forEach(function(x,i){var p=(i-top+cs.length)%cs.length;x.dataset.p=Math.min(3,p);x.setAttribute('aria-hidden',p===0?'false':'true')});c.textContent=(top+1)+' / '+cs.length}
+  function go(n){top=(top+n+cs.length)%cs.length;draw();reset()}
+  function reset(){clearInterval(tm);tm=setInterval(function(){if(!paused)go(1)},6500)}
+  R.getElementById('rn').addEventListener('click',function(){go(1)});
+  R.getElementById('rp').addEventListener('click',function(){go(-1)});
+  d.addEventListener('mouseenter',function(){paused=true});d.addEventListener('mouseleave',function(){paused=false});
+  draw();reset();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  R.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})(document);
+</script>
+</body>
+</html>
